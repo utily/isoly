@@ -128,8 +128,7 @@ export namespace Date {
 	}
 	export function lastOfMonth(date: Date): Date {
 		const result = parse(date)
-		result.setMonth(result.getMonth() + 1)
-		result.setDate(0)
+		result.setUTCMonth(result.getUTCMonth() + 1, 0)
 		return Date.create(result)
 	}
 	export function firstOfWeek(date: Date): Date {
@@ -140,8 +139,8 @@ export namespace Date {
 	}
 	export function lastOfWeek(date: Date): Date {
 		const result = parse(date)
-		const relativeDay = result.getDate() - result.getDay() + 7
-		result.setDate(relativeDay)
+		const relativeDay = result.getUTCDate() - (result.getUTCDay() || 7) + 7
+		result.setUTCDate(relativeDay)
 		return Date.create(result)
 	}
 	export function getYear(date: Date, options?: { digits?: 2 | 4 }): number {

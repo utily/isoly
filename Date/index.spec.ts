@@ -154,6 +154,10 @@ describe("Date", () => {
 		expect(isoly.Date.lastOfMonth("2001-11-24")).toEqual("2001-11-30")
 		expect(isoly.Date.lastOfMonth("2001-02-01")).toEqual("2001-02-28")
 		expect(isoly.Date.lastOfMonth("2004-02-24")).toEqual("2004-02-29")
+		expect(isoly.Date.lastOfMonth("2023-01-29")).toEqual("2023-01-31")
+		expect(isoly.Date.lastOfMonth("2024-01-30")).toEqual("2024-01-31")
+		expect(isoly.Date.lastOfMonth("2024-05-31")).toEqual("2024-05-31")
+		expect(isoly.Date.lastOfMonth("2024-12-31")).toEqual("2024-12-31")
 	})
 	it("firstOfWeek", () => {
 		expect(isoly.Date.firstOfWeek("2023-01-08")).toEqual("2023-01-02")
@@ -171,6 +175,9 @@ describe("Date", () => {
 	it("lastOfWeek", () => {
 		expect(isoly.Date.lastOfWeek("2000-01-01")).toEqual("2000-01-02")
 		expect(isoly.Date.lastOfWeek("2000-01-31")).toEqual("2000-02-06")
+		expect(isoly.Date.lastOfWeek("2023-12-31")).toEqual("2023-12-31")
+		expect(isoly.Date.lastOfWeek("2024-01-06")).toEqual("2024-01-07")
+		expect(isoly.Date.lastOfWeek("2024-01-07")).toEqual("2024-01-07")
 	})
 	if (new Date(Date.UTC(2020, 11, 31, 23, 59, 59)).getTimezoneOffset() == -60) {
 		it("zero-pads localized", () => {
